@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 <!-- next-header -->
 
 ## [Unreleased] - ReleaseDate
+- Bump deps
 
 ## [1.5.0] - 2024-01-01
 - Add the `--swap` flag to swap the currently active window with the selected window [#325](https://github.com/svenstaro/wmfocus/pull/325) (thanks @Nukesor)
