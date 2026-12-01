@@ -33,9 +33,8 @@ pub fn get_next_hint(
         .next()
         .context("No hint_chars found")?
         .to_string();
-    let it = iter::repeat(hint_chars.chars().rev())
-        .take(size_required as usize)
-        .multi_cartesian_product();
+    let it =
+        iter::repeat_n(hint_chars.chars().rev(), size_required as usize).multi_cartesian_product();
     for c in it {
         let folded = c.into_iter().collect();
         if !current_hints.contains(&&folded) {

@@ -52,11 +52,11 @@ fn parse_truetype_font(f: &str) -> Result<FontConfig> {
         v.next().context("Wrong font format")?,
     );
 
-    let loaded_font = load_font(family).context("Couldn't load font")?;
+    // Load the font to fail early if the family can't be resolved.
+    load_font(family).context("Couldn't load font")?;
     let font_config = FontConfig {
         font_family: family.to_string(),
         font_size: size.parse::<f64>().context("Couldn't parse font size")?,
-        loaded_font,
     };
     Ok(font_config)
 }
@@ -102,7 +102,6 @@ pub struct Offset {
 pub struct FontConfig {
     pub font_family: String,
     pub font_size: f64,
-    pub loaded_font: Vec<u8>,
 }
 
 fn parse_exit_keys(s: &str) -> Result<utils::Sequence> {

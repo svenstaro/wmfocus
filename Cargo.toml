@@ -17,6 +17,10 @@ codegen-units = 1
 [features]
 i3 = ["i3ipc"]
 
+[lints.rust]
+# `add_some_other_wm_here` is a placeholder in cfgs showing where to hook in a new WM backend.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("add_some_other_wm_here"))'] }
+
 [dependencies]
 cairo-rs = { version = "0.22", features = ["xcb"] }
 css-color-parser = "0.1"
