@@ -18,15 +18,15 @@ codegen-units = 1
 i3 = ["i3ipc"]
 
 [dependencies]
-cairo-rs = { version = "0.20", features = ["xcb"] }
+cairo-rs = { version = "0.22", features = ["xcb"] }
 css-color-parser = "0.1"
 font-loader = "0.11"
 i3ipc = { version = "0.10", optional = true }
-itertools = "0.13"
+itertools = "0.15"
 log = "0.4"
-pretty_env_logger = "0.5"
+pretty_env_logger = "0.6"
 regex = "1.10"
 clap = { version = "4", features = ["derive", "cargo", "wrap_help", "deprecated"] }
 anyhow = "1"
-x11rb = { version = "0.13", features = ["allow-unsafe-code"] }
+x11rb = { version = "0.14", features = ["allow-unsafe-code"] }
 xkeysym = "0.2.0"
